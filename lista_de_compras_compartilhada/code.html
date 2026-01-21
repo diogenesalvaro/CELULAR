@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111813] dark:text-white pb-24">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="flex items-center p-4 justify-between">
+<div class="flex items-center gap-3">
+<div class="text-[#111813] dark:text-white flex size-10 items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm">
+<span class="material-symbols-outlined">chevron_left</span>
+</div>
+<div>
+<h1 class="text-xl font-extrabold leading-tight tracking-tight">Compras Mensais</h1>
+<p class="text-xs text-[#61896f] font-medium">Família Silva • 4 membros</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm">
+<span class="material-symbols-outlined text-lg">share</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-full bg-primary text-background-dark shadow-sm">
+<span class="material-symbols-outlined text-lg">person_add</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Stats Section -->
+<section class="px-4 py-2">
+<div class="flex flex-wrap gap-3">
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-4 border border-[#dbe6df] dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm">
+<p class="text-[#61896f] text-xs font-bold uppercase tracking-wider">Orçamento</p>
+<p class="text-[#111813] dark:text-white tracking-tight text-xl font-extrabold">R$ 1.500,00</p>
+<div class="w-full bg-[#f0f4f2] dark:bg-zinc-800 h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full w-2/3"></div>
+</div>
+</div>
+<div class="flex min-w-[140px] flex-1 flex-col gap-1 rounded-xl p-4 border border-[#dbe6df] dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm">
+<p class="text-[#61896f] text-xs font-bold uppercase tracking-wider">Gasto Atual</p>
+<p class="text-[#111813] dark:text-white tracking-tight text-xl font-extrabold">R$ 942,50</p>
+<p class="text-[10px] text-zinc-500 mt-2 italic">Faltam R$ 557,50</p>
+</div>
+</div>
+</section>
+<!-- Search & Filters -->
+<section class="px-4 py-4">
+<div class="flex flex-col gap-4">
+<label class="flex flex-col w-full">
+<div class="flex w-full items-stretch rounded-xl h-12 shadow-sm overflow-hidden">
+<div class="text-[#61896f] flex bg-white dark:bg-zinc-900 items-center justify-center pl-4">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="flex w-full min-w-0 flex-1 border-none bg-white dark:bg-zinc-900 text-[#111813] dark:text-white focus:outline-0 focus:ring-0 h-full placeholder:text-[#61896f] px-4 text-base font-medium" placeholder="Buscar item na lista..." value=""/>
+</div>
+</label>
+<div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+<div class="flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-primary text-background-dark text-sm font-bold">
+                    Todos
+                </div>
+<div class="flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-zinc-900 text-[#111813] dark:text-white text-sm font-medium border border-[#dbe6df] dark:border-zinc-700">
+                    Hortifruti
+                </div>
+<div class="flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-zinc-900 text-[#111813] dark:text-white text-sm font-medium border border-[#dbe6df] dark:border-zinc-700">
+                    Laticínios
+                </div>
+<div class="flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-zinc-900 text-[#111813] dark:text-white text-sm font-medium border border-[#dbe6df] dark:border-zinc-700">
+                    Limpeza
+                </div>
+<div class="flex h-9 shrink-0 items-center justify-center px-4 rounded-full bg-white dark:bg-zinc-900 text-[#111813] dark:text-white text-sm font-medium border border-[#dbe6df] dark:border-zinc-700">
+                    Açougue
+                </div>
+</div>
+</div>
+</section>
+<!-- List Items Section -->
+<section class="px-4">
+<h3 class="text-[#111813] dark:text-white text-lg font-extrabold leading-tight mb-3">Itens Pendentes (12)</h3>
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-[#dbe6df]/50 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md border-2 border-primary"></div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight">Leite Integral (Caixa)</p>
+<p class="text-xs text-[#61896f] font-medium">12 unidades • Laticínios</p>
+</div>
+</div>
+<div class="flex items-center -space-x-2">
+<img alt="Added by João" class="size-8 rounded-full border-2 border-white dark:border-zinc-900 object-cover" data-alt="Profile photo of a man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr2DvQXCD1hZdCgSMYNGHTBPzdUGw5P4jmnMPBVo5NFX_9itU6Yi50dDgrM9aLhM7x8_A5PMxvvsBFjHrqzg7qrV3JG_dqLAnVSuvEyf7OvYcKrLfw3NpN1QpQOkS513pVGIkhByDhwJASnLJWsKE9RSQCqsrdo2kQxdTWrqwhAMOKVCg4MArNiD7UFjPGq30OCXsxKs4P4Ncken2o-4k4yC8r4SRZBVyPJ89jq8OBBHx5WRYskU749ZwkQtGREUezgSLMupnu-wEb"/>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-[#dbe6df]/50 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md border-2 border-primary"></div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight">Alcatra em Bifes</p>
+<p class="text-xs text-[#61896f] font-medium">1.5 kg • Açougue</p>
+</div>
+</div>
+<div class="flex items-center -space-x-2">
+<img alt="Added by Maria" class="size-8 rounded-full border-2 border-white dark:border-zinc-900 object-cover" data-alt="Profile photo of a woman smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhxYKtPlf2lbVJ56tMYNTIPSUrl-kEXe7GZXAU_7Ky7cAAigPEfdjI5G_dQ8ExuYccbiZHTwuCzj04QEwGUrfbD6OoyFP7ga0wvtIdrAqDrH0kQx6j1XdMU7JVZ5UF5lfuJxcBkkZAPvMWp5Ky4U-tGuMva-49G1c6rsicLKof-1MM8m6-87_JxOfFI_jKv55LaChKo9utHc3zzCE9paN62MQeb8mLJuqL4Xd0IrRKIJE2YFVn3jXCf6ZhRO28KfOVs3w6ZkaQyAIF"/>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-[#dbe6df]/50 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md border-2 border-primary"></div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight">Detergente Líquido</p>
+<p class="text-xs text-[#61896f] font-medium">3 frascos • Limpeza</p>
+</div>
+</div>
+<div class="flex items-center -space-x-2">
+<img alt="Added by Pedro" class="size-8 rounded-full border-2 border-white dark:border-zinc-900 object-cover" data-alt="Profile photo of a young man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHIoBHQLD60sXq23UqVZOClWnFYyK5scVhJn5_5n6bOWKqP11ZjtMNjj64AeQhCs5vFHn8db7gq_TllqksrA5kBh4KN2VIuyitiMYmY9v8bKdPWnUbitEkDrwHBr_TwxiXmFRYiEMxFQyGV0epYeODEdff2Amh4kkl2W_eO2Yh7MdI7-kmd5A0qtcc0MP1ZLBK7wIPLk-dwn7C68weEe4f31DAl0CpYQXkT37GrN9B03SBEZaIhTUIWoIRdBryQMt2Pubaf7hapIWV"/>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex items-center justify-between p-4 bg-white dark:bg-zinc-900 rounded-xl shadow-sm border border-[#dbe6df]/50 dark:border-zinc-800">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md border-2 border-primary"></div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight">Bananas Prata</p>
+<p class="text-xs text-[#61896f] font-medium">1 cacho • Hortifruti</p>
+</div>
+</div>
+<div class="flex items-center -space-x-2">
+<img alt="Added by Ana" class="size-8 rounded-full border-2 border-white dark:border-zinc-900 object-cover" data-alt="Profile photo of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR-CJ_VtXYkluyl_ml15xGpZL4CtD-YYc0xSdA0u-u2QV_udQKEBWD0gIfq9Whfg2yObX0I_2r-PZkLZyQgd8POqVGvDRpiT_-E4KINEwFJKyeapK4XcfX7BLjAaQKaNEiGMi8gOI-2rXW3dnCSo-brlNlG1b8axFkgC1RELVUv0i9_qShI16FWCtO13ERGcQdTOZztQgazc4-e0dZytvTx6z6pEJLw5_xFAV7FREu-xVLp6qgzJeU9BZ4REVRzwnb8VWQ8f9_AQ-1"/>
+</div>
+</div>
+</div>
+<h3 class="text-[#61896f] text-sm font-bold leading-tight mt-8 mb-3 uppercase tracking-widest">Já no carrinho</h3>
+<div class="flex flex-col gap-3 opacity-60">
+<div class="flex items-center justify-between p-4 bg-[#f0f4f2] dark:bg-zinc-800/50 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md bg-primary">
+<span class="material-symbols-outlined text-white text-lg">check</span>
+</div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight line-through">Arroz 5kg</p>
+<p class="text-xs text-[#61896f] font-medium line-through">2 unidades • Mercearia</p>
+</div>
+</div>
+<div class="flex items-center">
+<span class="text-xs font-bold text-primary">R$ 54,90</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-[#f0f4f2] dark:bg-zinc-800/50 rounded-xl">
+<div class="flex items-center gap-4">
+<div class="flex size-6 items-center justify-center rounded-md bg-primary">
+<span class="material-symbols-outlined text-white text-lg">check</span>
+</div>
+<div>
+<p class="text-base font-bold text-[#111813] dark:text-white leading-tight line-through">Papel Higiênico</p>
+<p class="text-xs text-[#61896f] font-medium line-through">Pacote 12 rolos • Limpeza</p>
+</div>
+</div>
+<div class="flex items-center">
+<span class="text-xs font-bold text-primary">R$ 22,15</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Floating Action Button / Bottom Input -->
+<div class="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-background-light dark:from-background-dark via-background-light dark:via-background-dark to-transparent pt-8">
+<div class="max-w-screen-md mx-auto flex gap-3">
+<div class="flex-1 bg-white dark:bg-zinc-900 border border-[#dbe6df] dark:border-zinc-700 rounded-full h-14 flex items-center px-6 shadow-xl">
+<span class="material-symbols-outlined text-[#61896f] mr-3">add_shopping_cart</span>
+<input class="bg-transparent border-none focus:ring-0 text-base font-medium w-full placeholder:text-zinc-400" placeholder="Adicionar novo item..." type="text"/>
+</div>
+<button class="size-14 bg-primary text-background-dark rounded-full flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined text-2xl font-bold">mic</span>
+</button>
+</div>
+</div>
+</body></html>

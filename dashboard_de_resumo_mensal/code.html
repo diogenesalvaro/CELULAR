@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen text-[#111813] dark:text-white">
+<!-- TopAppBar -->
+<div class="sticky top-0 z-10 flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 pb-2 justify-between">
+<div class="flex size-12 shrink-0 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary" data-alt="User profile picture in a circular frame" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzhtJCwY5PSGCW_V0cBc8EFblqL4HXGUSNPp94UZ3NQ2F_srqc2BfrT_xotg1r14iDdOWHSfCuFSxcdHbDlw0O45ejeECY9Yf_HO5estAnwfYkKREHQtENsM3PahHqg8hwF7x6ItzsKRbx-h8qeNOFY39kn1t7nRhkfQvFpDp6err51GrIVHFeR3NV0EqiAHJATxyo91etIpk0UkrIq5tbHtpE_IZA4u3goG1CoeWH1l9Iq_I6X2uCNWF6c3n0SmgUKR3CcKsYcOU5");'></div>
+</div>
+<div class="flex-1 px-3">
+<p class="text-xs font-medium text-gray-500 dark:text-gray-400">Olá, Família Silva</p>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Resumo de Outubro</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-white dark:bg-zinc-800 shadow-sm border border-gray-100 dark:border-zinc-700">
+<span class="material-symbols-outlined text-xl">notifications</span>
+</button>
+</div>
+</div>
+<main class="pb-24">
+<!-- Dashboard Summary Header -->
+<div class="flex flex-col items-center justify-center py-8">
+<div class="relative flex items-center justify-center">
+<!-- Circular Progress -->
+<svg class="w-48 h-48">
+<circle class="text-gray-200 dark:text-zinc-800" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" stroke-dasharray="502.6" stroke-dashoffset="150" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<p class="text-gray-500 dark:text-gray-400 text-sm font-medium">Saldo Restante</p>
+<h2 class="text-[#111813] dark:text-white tracking-light text-[28px] font-extrabold leading-tight">R$ 1.250,00</h2>
+<span class="text-xs font-bold text-primary mt-1">65% UTILIZADO</span>
+</div>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="flex flex-wrap gap-4 px-4 pb-6">
+<div class="flex min-w-[150px] flex-1 flex-col gap-1 rounded-xl p-5 bg-white dark:bg-zinc-900 shadow-sm border border-gray-100 dark:border-zinc-800">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-red-500 text-sm">trending_up</span>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider">Total Gasto</p>
+</div>
+<p class="text-[#111813] dark:text-white tracking-tight text-2xl font-extrabold">R$ 2.250</p>
+<p class="text-[#e72a08] text-xs font-bold">+5.2% vs mês ant.</p>
+</div>
+<div class="flex min-w-[150px] flex-1 flex-col gap-1 rounded-xl p-5 bg-white dark:bg-zinc-900 shadow-sm border border-gray-100 dark:border-zinc-800">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-primary text-sm">account_balance_wallet</span>
+<p class="text-gray-500 dark:text-gray-400 text-xs font-bold uppercase tracking-wider">Orçamento</p>
+</div>
+<p class="text-[#111813] dark:text-white tracking-tight text-2xl font-extrabold">R$ 3.500</p>
+<p class="text-gray-400 text-xs font-medium">Meta mantida</p>
+</div>
+</div>
+<!-- Categories Section -->
+<div class="px-4 pb-4 flex items-center justify-between">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold">Gastos por Categoria</h3>
+<button class="text-primary text-sm font-bold">Ver todos</button>
+</div>
+<div class="flex flex-col gap-3 px-4">
+<!-- Category Item: Groceries -->
+<div class="flex flex-col gap-3 p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-100 dark:border-zinc-800 shadow-sm">
+<div class="flex gap-4 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">Supermercado</p>
+<p class="text-gray-500 text-xs mt-1">8 transações</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">R$ 850,00</p>
+<p class="text-gray-400 text-xs mt-1">70% da meta</p>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-zinc-800 rounded-full h-2">
+<div class="bg-orange-500 h-2 rounded-full" style="width: 70%;"></div>
+</div>
+</div>
+<!-- Category Item: Bills -->
+<div class="flex flex-col gap-3 p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-100 dark:border-zinc-800 shadow-sm">
+<div class="flex gap-4 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">Contas Fixas</p>
+<p class="text-gray-500 text-xs mt-1">4 transações</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">R$ 1.200,00</p>
+<p class="text-gray-400 text-xs mt-1">92% da meta</p>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-zinc-800 rounded-full h-2">
+<div class="bg-blue-500 h-2 rounded-full" style="width: 92%;"></div>
+</div>
+</div>
+<!-- Category Item: Leisure -->
+<div class="flex flex-col gap-3 p-4 bg-white dark:bg-zinc-900 rounded-xl border border-gray-100 dark:border-zinc-800 shadow-sm">
+<div class="flex gap-4 items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-lg bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center text-purple-600">
+<span class="material-symbols-outlined">movie</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">Lazer</p>
+<p class="text-gray-500 text-xs mt-1">2 transações</p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-none">R$ 200,00</p>
+<p class="text-gray-400 text-xs mt-1">40% da meta</p>
+</div>
+</div>
+<div class="w-full bg-gray-100 dark:bg-zinc-800 rounded-full h-2">
+<div class="bg-purple-500 h-2 rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+<!-- Alert Card -->
+<div class="px-4 pt-6">
+<div class="bg-primary/10 border border-primary/20 rounded-xl p-4 flex items-start gap-3">
+<div class="text-primary pt-0.5">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<p class="text-[#111813] dark:text-white text-sm font-bold">Dica da Semana</p>
+<p class="text-[#111813]/70 dark:text-white/70 text-sm">As contas fixas estão próximas do limite. Tente economizar no lazer este final de semana!</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed right-6 bottom-24 size-14 bg-primary text-[#111813] rounded-full shadow-lg shadow-primary/30 flex items-center justify-center z-20">
+<span class="material-symbols-outlined font-bold text-3xl">add</span>
+</button>
+<!-- Bottom Navigation Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-lg border-t border-gray-100 dark:border-zinc-800 px-6 py-3 flex justify-between items-center z-10">
+<div class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined fill-current">grid_view</span>
+<span class="text-[10px] font-bold">Resumo</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-[10px] font-bold">Listas</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Família</span>
+</div>
+<div class="flex flex-col items-center gap-1 text-gray-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Ajustes</span>
+</div>
+</div>
+</body></html>

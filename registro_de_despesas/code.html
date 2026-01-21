@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registro de Despesas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white transition-colors duration-200">
+<!-- Main Container -->
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto bg-white dark:bg-[#0a0a0a] shadow-2xl">
+<!-- TopAppBar -->
+<header class="flex items-center bg-white dark:bg-[#0a0a0a] p-4 pb-2 justify-between border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#111813] dark:text-white flex size-10 shrink-0 items-center justify-start cursor-pointer">
+<span class="material-symbols-outlined">close</span>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Nova Despesa</h2>
+<div class="flex w-10 items-center justify-end">
+<p class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0 cursor-pointer">Limpar</p>
+</div>
+</header>
+<!-- Scrollable Content -->
+<main class="flex-1 overflow-y-auto no-scrollbar pb-32">
+<!-- HeadlineText (Value Input) -->
+<div class="flex flex-col items-center justify-center py-8 px-4">
+<p class="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-gray-500 mb-1">Valor da Despesa</p>
+<div class="flex items-baseline gap-1">
+<span class="text-2xl font-bold text-primary">R$</span>
+<h1 class="text-[#111813] dark:text-white tracking-tight text-[48px] font-extrabold leading-tight">0,00</h1>
+</div>
+</div>
+<!-- Section: Category -->
+<section class="mb-6">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-4">Categoria</h3>
+<div class="flex gap-3 px-4 overflow-x-auto no-scrollbar py-1">
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-primary text-black">
+<span class="material-symbols-outlined text-[28px]">shopping_cart</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-semibold">Mercado</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0f4f2] dark:bg-gray-800 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined text-[28px]">restaurant</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-medium">Lazer</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0f4f2] dark:bg-gray-800 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined text-[28px]">home</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-medium">Casa</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0f4f2] dark:bg-gray-800 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined text-[28px]">directions_car</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-medium">Auto</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0f4f2] dark:bg-gray-800 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined text-[28px]">medical_services</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-medium">Saúde</p>
+</div>
+<div class="flex flex-col items-center gap-2">
+<div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#f0f4f2] dark:bg-gray-800 text-[#111813] dark:text-white">
+<span class="material-symbols-outlined text-[28px]">more_horiz</span>
+</div>
+<p class="text-[#111813] dark:text-white text-xs font-medium">Outros</p>
+</div>
+</div>
+</section>
+<!-- Section: Date -->
+<section class="mb-6 px-4">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-4">Data da Despesa</h3>
+<div class="flex gap-2">
+<button class="flex-1 py-3 px-2 rounded-xl bg-primary/20 dark:bg-primary/10 border border-primary text-sm font-bold text-[#111813] dark:text-primary">
+                        Hoje
+                    </button>
+<button class="flex-1 py-3 px-2 rounded-xl bg-[#f0f4f2] dark:bg-gray-800 border border-transparent text-sm font-medium text-[#111813] dark:text-gray-300">
+                        Ontem
+                    </button>
+<button class="flex-[1.5] py-3 px-4 rounded-xl bg-[#f0f4f2] dark:bg-gray-800 border border-transparent text-sm font-medium text-[#111813] dark:text-gray-300 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+                        05/10/23
+                    </button>
+</div>
+</section>
+<!-- Section: Paid By -->
+<section class="mb-6 px-4">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-4">Quem pagou?</h3>
+<div class="flex gap-4">
+<div class="flex flex-col items-center gap-2">
+<div class="relative">
+<img class="w-14 h-14 rounded-full object-cover border-4 border-primary p-0.5" data-alt="Avatar photo of a man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJJFUbrJKQEvXlTkcuNSa4NVE10knj8VycqCGadtLFXpsT_H1aQ83bSjLg8FHShtGwnduBH2UCQ_W0MdRd0BmmanTxh_3tzVUTVdAUnkyaGO2FUg2hR7Xlp68AxV4rg17mVqIqWmxp7QWPG_Rhm_2-Pp8UidbSHF1MWKfT3TAqJ2N1_AdTqUqG2QCunRTcNzO4SFnKeCYH3ID1QPMY7pTGpylsIhdn2tAL1VttbL-q1PmoODzeUZipZA1yFeQIfDK3DC2UDUg_6pGl"/>
+<div class="absolute -bottom-1 -right-1 bg-primary rounded-full p-0.5 border-2 border-white dark:border-[#0a0a0a]">
+<span class="material-symbols-outlined text-[12px] text-black font-bold">check</span>
+</div>
+</div>
+<p class="text-xs font-bold text-[#111813] dark:text-white">Você</p>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<img class="w-14 h-14 rounded-full object-cover border-2 border-transparent" data-alt="Avatar photo of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4ppypwrEDNOzCdk3V93CO2o-lvvNsSf3omcyUnNp2o9ZaAF-iL97La7A3krkhMTHsm3fb8TO7VDtu8W6GTUTsbUvqYrBe0gRWBBl6DM3ChZHgG6_PdXns_wFsutbUD7Ynt47bjYgBpfWYz0hL_xVLCxP4pc8Ds1IQDE2Ox-7G4o5qWbYeMY-fwC8nX3WPRa_B0iYzPicldvPAyFluBWUBaNPQu1iKRhzAdKTy_sL17oZ6sAPACdU6UK9zSgo4uMcjpfx14_xb9Txy"/>
+<p class="text-xs font-medium text-[#111813] dark:text-white">Júlia</p>
+</div>
+<div class="flex flex-col items-center gap-2 opacity-50">
+<img class="w-14 h-14 rounded-full object-cover border-2 border-transparent" data-alt="Avatar photo of another man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAE2pg_Prd7ywT4GxZuyWlaW9ayJkvRAImCFc2zIdbhk9pk5yWFDRd43Aip50okKauxTmLEBuUAgXdlZdAa7c7U9r5RpCRmDwH0SZaTfWbuF_yI9KSNAmxz2Zz9Bp7TYUXXBpFc0FgECQS2UIdyu_OsEW81FjMYqqiQUK_8eDUEQ7F9jg1b8NPgUI9FKM0XG_9oORRa5CLNWWyKrywzdyt3m46jdCo-h3oQL3f_zkDP-6YvNf2QYd5p4AMXD12tOTWL3-Zs97OtVv5w"/>
+<p class="text-xs font-medium text-[#111813] dark:text-white">Ricardo</p>
+</div>
+</div>
+</section>
+<!-- Section: Receipt -->
+<section class="mb-6 px-4">
+<h3 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] pb-3 pt-4">Comprovante</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
+<span class="material-symbols-outlined text-gray-400">document_scanner</span>
+<span class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase">Escanear</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border-2 border-dashed border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-900 transition-colors">
+<span class="material-symbols-outlined text-gray-400">photo_camera</span>
+<span class="text-xs font-bold text-gray-600 dark:text-gray-400 uppercase">Foto</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Fixed Footer Action -->
+<div class="absolute bottom-0 left-0 w-full p-4 bg-white/80 dark:bg-[#0a0a0a]/80 backdrop-blur-md border-t border-gray-100 dark:border-gray-800">
+<button class="w-full bg-primary hover:bg-[#11d853] text-black font-extrabold text-lg py-4 rounded-xl shadow-lg transition-all active:scale-[0.98]">
+                Salvar Despesa
+            </button>
+<div class="h-6 w-1/3 bg-gray-200 dark:bg-gray-800 rounded-full mx-auto mt-4 mb-1"></div> <!-- iOS indicator bar simulation -->
+</div>
+</div>
+</body></html>

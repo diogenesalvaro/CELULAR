@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Histórico de Transações</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for chips */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-background-light dark:bg-background-dark border-b border-gray-200 dark:border-gray-800">
+<div class="flex items-center p-4 pb-2 justify-between">
+<div class="text-[#111813] dark:text-white flex size-10 shrink-0 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">Histórico de Transações</h2>
+<div class="flex w-10 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-lg h-10 w-10 bg-transparent text-[#111813] dark:text-white">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Search Bar -->
+<div class="px-4 py-2">
+<label class="flex flex-col min-w-40 h-11 w-full">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full overflow-hidden">
+<div class="text-[#61896f] flex border-none bg-white dark:bg-gray-800 items-center justify-center pl-4">
+<span class="material-symbols-outlined text-xl">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-white dark:bg-gray-800 text-[#111813] dark:text-white focus:outline-0 focus:ring-0 h-full placeholder:text-[#61896f] px-3 text-sm font-normal" placeholder="Buscar gastos ou mercados..." value=""/>
+</div>
+</label>
+</div>
+<!-- Filter Chips Carousel -->
+<div class="flex gap-2 p-4 overflow-x-auto hide-scrollbar">
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-primary px-4 shadow-sm">
+<span class="material-symbols-outlined text-sm">filter_alt</span>
+<p class="text-white text-xs font-bold uppercase tracking-wider">Todos</p>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 px-4 border border-gray-100 dark:border-gray-700">
+<p class="text-[#111813] dark:text-gray-300 text-sm font-medium">Data</p>
+<span class="material-symbols-outlined text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 px-4 border border-gray-100 dark:border-gray-700">
+<p class="text-[#111813] dark:text-gray-300 text-sm font-medium">Categoria</p>
+<span class="material-symbols-outlined text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 px-4 border border-gray-100 dark:border-gray-700">
+<p class="text-[#111813] dark:text-gray-300 text-sm font-medium">Membro</p>
+<span class="material-symbols-outlined text-lg">keyboard_arrow_down</span>
+</button>
+<button class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-full bg-white dark:bg-gray-800 px-4 border border-gray-100 dark:border-gray-700">
+<p class="text-[#111813] dark:text-gray-300 text-sm font-medium">Preço</p>
+<span class="material-symbols-outlined text-lg">keyboard_arrow_down</span>
+</button>
+</div>
+</header>
+<main class="pb-24">
+<!-- Section: Hoje -->
+<div class="px-4 py-2">
+<h3 class="text-[#61896f] dark:text-primary text-xs font-bold uppercase tracking-widest pt-4 pb-2">Hoje</h3>
+</div>
+<!-- Transaction List Item 1 -->
+<div class="flex items-center gap-4 bg-white dark:bg-gray-900 mx-4 my-2 p-3 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-primary flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-tight line-clamp-1">Carrefour Express</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium mt-0.5 uppercase">por João • 14:20</p>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-[#111813] dark:text-white text-base font-extrabold leading-normal">R$ 142,50</p>
+<p class="text-xs text-[#61896f] dark:text-gray-500">Mercado</p>
+</div>
+</div>
+<!-- Transaction List Item 2 -->
+<div class="flex items-center gap-4 bg-white dark:bg-gray-900 mx-4 my-2 p-3 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-orange-500 flex items-center justify-center rounded-lg bg-orange-100 shrink-0 size-12">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-tight line-clamp-1">iFood Delivery</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium mt-0.5 uppercase">por Maria • 12:45</p>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-[#111813] dark:text-white text-base font-extrabold leading-normal">R$ 89,90</p>
+<p class="text-xs text-[#61896f] dark:text-gray-500">Lanches</p>
+</div>
+</div>
+<!-- Section: Ontem -->
+<div class="px-4 py-2 mt-4">
+<h3 class="text-[#61896f] dark:text-primary text-xs font-bold uppercase tracking-widest pt-4 pb-2">Ontem</h3>
+</div>
+<!-- Transaction List Item 3 -->
+<div class="flex items-center gap-4 bg-white dark:bg-gray-900 mx-4 my-2 p-3 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-blue-500 flex items-center justify-center rounded-lg bg-blue-100 shrink-0 size-12">
+<span class="material-symbols-outlined">local_gas_station</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-tight line-clamp-1">Posto Shell</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium mt-0.5 uppercase">por Pedro • 18:30</p>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-[#111813] dark:text-white text-base font-extrabold leading-normal">R$ 250,00</p>
+<p class="text-xs text-[#61896f] dark:text-gray-500">Transporte</p>
+</div>
+</div>
+<!-- Transaction List Item 4 -->
+<div class="flex items-center gap-4 bg-white dark:bg-gray-900 mx-4 my-2 p-3 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-purple-500 flex items-center justify-center rounded-lg bg-purple-100 shrink-0 size-12">
+<span class="material-symbols-outlined">home_repair_service</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-tight line-clamp-1">Leroy Merlin</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium mt-0.5 uppercase">por Maria • 10:15</p>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-[#111813] dark:text-white text-base font-extrabold leading-normal">R$ 512,40</p>
+<p class="text-xs text-[#61896f] dark:text-gray-500">Casa</p>
+</div>
+</div>
+<!-- Transaction List Item 5 -->
+<div class="flex items-center gap-4 bg-white dark:bg-gray-900 mx-4 my-2 p-3 rounded-xl shadow-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-red-500 flex items-center justify-center rounded-lg bg-red-100 shrink-0 size-12">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div class="flex flex-col justify-center">
+<p class="text-[#111813] dark:text-white text-base font-bold leading-tight line-clamp-1">Droga Raia</p>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-medium mt-0.5 uppercase">por João • 08:40</p>
+</div>
+</div>
+<div class="shrink-0 text-right">
+<p class="text-[#111813] dark:text-white text-base font-extrabold leading-normal">R$ 45,20</p>
+<p class="text-xs text-[#61896f] dark:text-gray-500">Saúde</p>
+</div>
+</div>
+</main>
+<!-- Total Summary Floating Bar -->
+<div class="fixed bottom-0 left-0 right-0 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-t border-gray-200 dark:border-gray-800 px-6 py-4 flex justify-between items-center z-50">
+<div>
+<p class="text-[#61896f] dark:text-gray-400 text-xs font-bold uppercase">Total Filtrado</p>
+<p class="text-xl font-extrabold text-[#111813] dark:text-white">R$ 1.039,90</p>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>Novo Gasto</span>
+</button>
+</div>
+</body></html>

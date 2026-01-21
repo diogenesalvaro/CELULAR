@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuração de Orçamento</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102216",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-[#111813] dark:text-white min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden max-w-[430px] mx-auto bg-white dark:bg-background-dark shadow-xl">
+<!-- TopAppBar -->
+<div class="flex items-center bg-white dark:bg-background-dark p-4 pb-2 justify-between sticky top-0 z-10 border-b border-gray-100 dark:border-gray-800">
+<div class="text-[#111813] dark:text-white flex size-12 shrink-0 items-center cursor-pointer">
+<span class="material-symbols-outlined">arrow_back_ios</span>
+</div>
+<h2 class="text-[#111813] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center pr-12">Configuração de Orçamento</h2>
+</div>
+<div class="flex flex-col flex-1 overflow-y-auto pb-24">
+<!-- SectionHeader: Total Limit -->
+<div class="px-4 pt-6">
+<h2 class="text-[#111813] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Limite Mensal Total</h2>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-1">Defina o teto máximo de gastos da família</p>
+</div>
+<!-- Card: Monthly Limit Input -->
+<div class="p-4 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl @xl:flex-row @xl:items-start shadow-[0_4px_12px_rgba(0,0,0,0.05)] bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 overflow-hidden">
+<div class="w-full bg-center bg-no-repeat aspect-[21/9] bg-cover" data-alt="Abstract green organic pattern representing wealth growth" style="background-image: linear-gradient(135deg, #13ec5b 0%, #0a8a34 100%);">
+<div class="w-full h-full flex items-center justify-center bg-black/10">
+<span class="material-symbols-outlined text-white text-5xl">account_balance_wallet</span>
+</div>
+</div>
+<div class="flex w-full min-w-72 grow flex-col items-stretch justify-center gap-1 py-5 px-5">
+<div class="flex items-center justify-between">
+<p class="text-[#111813] dark:text-white text-3xl font-extrabold leading-tight tracking-[-0.015em]">R$ 8.500,00</p>
+<span class="material-symbols-outlined text-primary">edit</span>
+</div>
+<div class="flex items-end gap-3 justify-between">
+<p class="text-[#61896f] dark:text-primary/70 text-sm font-medium leading-normal">Toque para ajustar o teto total de gastos</p>
+</div>
+</div>
+</div>
+</div>
+<!-- SectionHeader: Categories -->
+<div class="px-4 pt-4">
+<div class="flex justify-between items-end">
+<h2 class="text-[#111813] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Distribuição por Categoria</h2>
+<span class="text-xs font-bold text-primary bg-primary/10 px-2 py-1 rounded-full">Restante: R$ 2.450</span>
+</div>
+</div>
+<!-- Sliders for Categories -->
+<div class="flex flex-col gap-1 py-2">
+<!-- Slider: Supermercado -->
+<div class="@container">
+<div class="relative flex w-full flex-col items-start justify-between gap-1 p-4">
+<div class="flex w-full shrink-[3] items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">shopping_cart</span>
+<p class="text-[#111813] dark:text-white text-base font-semibold leading-normal">Supermercado</p>
+</div>
+<p class="text-[#111813] dark:text-white text-sm font-bold leading-normal">R$ 2.500</p>
+</div>
+<div class="flex h-6 w-full items-center gap-4">
+<div class="flex h-2 flex-1 rounded-full bg-gray-100 dark:bg-gray-800">
+<div class="h-full w-[45%] rounded-full bg-primary relative">
+<div class="absolute -right-2 -top-1.5 size-5 rounded-full bg-white border-2 border-primary shadow-md"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slider: Contas e Serviços -->
+<div class="@container">
+<div class="relative flex w-full flex-col items-start justify-between gap-1 p-4">
+<div class="flex w-full shrink-[3] items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">payments</span>
+<p class="text-[#111813] dark:text-white text-base font-semibold leading-normal">Contas e Serviços</p>
+</div>
+<p class="text-[#111813] dark:text-white text-sm font-bold leading-normal">R$ 1.800</p>
+</div>
+<div class="flex h-6 w-full items-center gap-4">
+<div class="flex h-2 flex-1 rounded-full bg-gray-100 dark:bg-gray-800">
+<div class="h-full w-[30%] rounded-full bg-primary relative">
+<div class="absolute -right-2 -top-1.5 size-5 rounded-full bg-white border-2 border-primary shadow-md"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slider: Lazer -->
+<div class="@container">
+<div class="relative flex w-full flex-col items-start justify-between gap-1 p-4">
+<div class="flex w-full shrink-[3] items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">movie</span>
+<p class="text-[#111813] dark:text-white text-base font-semibold leading-normal">Lazer e Cultura</p>
+</div>
+<p class="text-[#111813] dark:text-white text-sm font-bold leading-normal">R$ 1.200</p>
+</div>
+<div class="flex h-6 w-full items-center gap-4">
+<div class="flex h-2 flex-1 rounded-full bg-gray-100 dark:bg-gray-800">
+<div class="h-full w-[20%] rounded-full bg-primary relative">
+<div class="absolute -right-2 -top-1.5 size-5 rounded-full bg-white border-2 border-primary shadow-md"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Slider: Transporte -->
+<div class="@container">
+<div class="relative flex w-full flex-col items-start justify-between gap-1 p-4">
+<div class="flex w-full shrink-[3] items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-gray-500">directions_car</span>
+<p class="text-[#111813] dark:text-white text-base font-semibold leading-normal">Transporte</p>
+</div>
+<p class="text-[#111813] dark:text-white text-sm font-bold leading-normal">R$ 550</p>
+</div>
+<div class="flex h-6 w-full items-center gap-4">
+<div class="flex h-2 flex-1 rounded-full bg-gray-100 dark:bg-gray-800">
+<div class="h-full w-[10%] rounded-full bg-primary relative">
+<div class="absolute -right-2 -top-1.5 size-5 rounded-full bg-white border-2 border-primary shadow-md"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SectionHeader: Savings Goals -->
+<div class="px-4 pt-6">
+<div class="flex justify-between items-center">
+<h2 class="text-[#111813] dark:text-white text-[22px] font-bold leading-tight tracking-[-0.015em]">Metas de Poupança</h2>
+<button class="text-primary font-bold text-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-lg">add_circle</span> Adicionar
+                    </button>
+</div>
+</div>
+<!-- Savings Goals List -->
+<div class="px-4 py-4 space-y-4">
+<!-- Goal 1 -->
+<div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-[#111813] dark:text-white">Reserva de Emergência</h3>
+<p class="text-xs text-gray-500">Meta: R$ 20.000,00</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">R$ 12.400</p>
+<p class="text-[10px] uppercase font-bold text-gray-400">62% Concluído</p>
+</div>
+</div>
+<div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 62%"></div>
+</div>
+</div>
+<!-- Goal 2 -->
+<div class="bg-primary/5 dark:bg-primary/10 p-4 rounded-xl border border-primary/20">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h3 class="font-bold text-[#111813] dark:text-white">Viagem de Fim de Ano</h3>
+<p class="text-xs text-gray-500">Meta: R$ 5.000,00</p>
+</div>
+<div class="text-right">
+<p class="font-bold text-primary">R$ 1.500</p>
+<p class="text-[10px] uppercase font-bold text-gray-400">30% Concluído</p>
+</div>
+</div>
+<div class="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<!-- Shared With Section -->
+<div class="px-4 py-6 border-t border-gray-100 dark:border-gray-800 mt-4">
+<p class="text-sm font-semibold text-gray-500 mb-3">Compartilhado com a família:</p>
+<div class="flex -space-x-3">
+<div class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 flex items-center justify-center overflow-hidden" data-alt="Avatar of family member 1">
+<img alt="User 1" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiqRA6G9bZeizdpekOPSRmQx7f9e5sy2kVvBmA7SQB9WUjcMJsNlQDKpEIaU-RqZIRTkzuITXPLY4OOd5CE3VdPYrawuMfUJKFjnaKPZAoto8292_j3DtEVKm7mK0RdLXU87NhjWScY_zNyeRAxt4i53lHz15Bu9gosDCJT1CcBTcSELW50iyv4Q-BWxtC8dSooBOsHCj-vyUFAYK6Gq42eDESKnr3BBCjhdy201Jjjr7VbhKM9w3_eZM1rZZkBshfCyA2xu3LOff1"/>
+</div>
+<div class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 flex items-center justify-center overflow-hidden" data-alt="Avatar of family member 2">
+<img alt="User 2" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALCt4df_zXG8pANu_b1qpFAP9BYe4oiYLUlcnMNlJ5FRhFDUImx9t5a-UBzbCHA9-Nc9PI_Kz6MSDKA4KYPMrkpaPhClcnAPxCyp5WzlhUTAzyeMYe9FG6p4P44adkaxVXteIn1SuDL1vFnTNu3Ylh3Tqd26GOu9ZZanAuHNlR-9Jva1dGGc6_njs3-Dqz5A2bIiW2BmqrTWAjJ7gzVQwANRUNNyuB4YxW0VSEasKXRKFzLzyGeY_pyngDBF6QKixBOeyW0RsPSkFk"/>
+</div>
+<div class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-gray-200 flex items-center justify-center overflow-hidden" data-alt="Avatar of family member 3">
+<img alt="User 3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_nEhoE9i1qa64twT2vHpyaekQrkWmauwOA4bnHHfKGkVbiT1rp02CtK5ea1KxMVW5N8eMc0m_qh4CyEVCG-CvJTcIeBiyu8Sl5-JEhopNO7jFv522fjqKFazo-xVykTm3eib5rLbw7frzcLuXo8LwTmjlmE2QfCvwQHuFlrZ-Lc5nVPVOIpIvXbxQo0gxopdVQSPW_Y_IZymItJjAlvEcDThaiHUJELbPWRIe4hoyeDeRfG9buGpnN_Fo8WZdh80s7-nOvoFCMpCz"/>
+</div>
+<div class="size-10 rounded-full border-2 border-white dark:border-background-dark bg-primary flex items-center justify-center text-white text-xs font-bold">
+                        +2
+                    </div>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto p-4 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-t border-gray-100 dark:border-gray-800">
+<button class="w-full bg-primary text-black font-bold py-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-colors">
+                Salvar Configuração
+            </button>
+</div>
+</div>
+</body></html>
